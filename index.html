@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narxingizni ko'tarish vaqti keldimi? — Logoped uchun test</title>
+<style>
+  :root{
+    --violet:#6d28d9; --dark:#2a0e52; --dark2:#3a1d6e; --coral:#ff6a3d; --gold:#ffb15c;
+    --ink:#2a2535; --muted:#6f6685; --card:#f4f1fb; --line:#e5def5; --green:#1faa6e; --bg:#f7f5fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px 120px}
+  header{background:linear-gradient(155deg,#7c3aed,#3a1d6e);color:#fff;padding:30px 22px 26px;border-radius:0 0 22px 22px;text-align:center;position:relative;overflow:hidden}
+  header .glow{position:absolute;border-radius:50%;background:var(--coral);opacity:.22;width:200px;height:200px;top:-80px;right:-50px}
+  header .kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+  header h1{font-size:24px;line-height:1.2;margin-bottom:8px}
+  header p{font-size:14px;color:#e6dcff;max-width:520px;margin:0 auto}
+  header .by{margin-top:14px;font-size:13px;color:#cdbff0}
+  header .by b{color:#fff}
+  .intro{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--muted)}
+  .intro b{color:var(--ink)}
+  .block{margin:22px 0 10px}
+  .block-h{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
+  .block-h .dot{width:30px;height:30px;border-radius:9px;background:var(--violet);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .block-h h2{font-size:17px;color:var(--dark2)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:11px;transition:.15s}
+  .q.answered{border-color:#cdbff0;background:#fdfcff}
+  .q p{font-size:15px;font-weight:600;margin-bottom:11px}
+  .q .num{color:var(--violet);font-weight:800}
+  .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opt span{display:block;text-align:center;padding:10px 4px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.12s}
+  .opt input:checked + span{color:#fff}
+  .opt.yes input:checked + span{background:var(--green);border-color:var(--green)}
+  .opt.part input:checked + span{background:var(--gold);border-color:var(--gold);color:#3a1d6e}
+  .opt.no input:checked + span{background:#b9a7d6;border-color:#b9a7d6}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;box-shadow:0 -6px 20px rgba(60,30,110,.08)}
+  .bar .inner{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .prog{flex:1;height:8px;background:#ece6f6;border-radius:6px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--coral));transition:.25s}
+  .btn{background:linear-gradient(135deg,var(--coral),#e8542a);color:#fff;border:none;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(255,106,61,.35)}
+  .btn:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+  .cnt{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+  /* result */
+  .result{display:none;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin-top:18px;box-shadow:0 10px 30px rgba(60,30,110,.12)}
+  .result .top{padding:26px 22px;text-align:center;color:#fff}
+  .ring{width:150px;height:150px;margin:6px auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#fff 0,#fff 0 var(--p),rgba(255,255,255,.25) 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:12px;border-radius:50%;background:rgba(0,0,0,.12)}
+  .ring b{position:relative;z-index:1;font-size:40px;font-weight:800}
+  .result .top h2{font-size:22px;margin-bottom:6px}
+  .result .top p{font-size:14.5px;opacity:.95;max-width:460px;margin:0 auto}
+  .result .body{padding:20px 20px 24px}
+  .break{margin:4px 0 18px}
+  .brow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .brow .lbl{width:130px;font-size:13px;color:var(--muted);flex:none}
+  .brow .track{flex:1;height:9px;background:#ece6f6;border-radius:6px;overflow:hidden}
+  .brow .track i{display:block;height:100%;border-radius:6px;background:var(--violet)}
+  .brow .pct{width:38px;text-align:right;font-size:13px;font-weight:700;color:var(--dark2)}
+  .advice{background:var(--card);border-radius:12px;padding:15px 16px;font-size:14.5px;margin-bottom:16px}
+  .advice h3{font-size:15px;color:var(--dark2);margin-bottom:8px}
+  .advice ul{margin:0;padding-left:18px}
+  .advice li{margin-bottom:6px}
+  .cta{background:linear-gradient(150deg,#7c3aed,#3a1d6e);color:#fff;border-radius:14px;padding:20px;text-align:center}
+  .cta .tag{display:inline-block;background:rgba(255,177,92,.2);color:#ffc77f;border:1px solid rgba(255,177,92,.5);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+  .cta h3{font-size:18px;margin-bottom:8px}
+  .cta p{font-size:14px;color:#e6dcff;margin-bottom:14px}
+  .cta a.tg{display:block;background:var(--coral);color:#fff;text-decoration:none;padding:13px;border-radius:11px;font-weight:800;font-size:15px;margin-bottom:8px}
+  .cta a.tel{display:block;color:#ffd9c2;text-decoration:none;font-size:14px;font-weight:600}
+  .cta .who{margin-top:12px;font-size:12.5px;color:#cdbff0}
+  .cta .bonus{background:rgba(255,177,92,.16);border:1px dashed rgba(255,177,92,.65);border-radius:11px;padding:12px 14px;font-size:13.5px;color:#fff;margin-bottom:14px;text-align:left}
+  .cta .bonus b{color:#ffd9a8}
+  .rbadge{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);padding:5px 18px;border-radius:30px;font-size:15px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+  .retry{display:block;width:100%;margin-top:14px;background:none;border:1.5px solid var(--line);color:var(--muted);padding:11px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer}
+  .err{display:none;color:#d4441c;font-size:13.5px;text-align:center;margin-top:6px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="glow"></div>
+  <div class="kick">Logoped uchun o'z-o'zini baholash</div>
+  <h1>Narxingizni ko'tarish vaqti keldimi?</h1>
+  <p>22 savolga halol javob bering — natijada tayyorlik darajangizni foizda ko'rasiz.</p>
+  <div class="by">Muallif: <b>Barakayev Avazbek</b> · BTA Awards asoschilaridan biri</div>
+</header>
+
+<div class="wrap">
+  <div class="intro">Har bir savolga <b>Ha</b>, <b>Qisman</b> yoki <b>Yo'q</b> deb javob bering. Tizim 4 yo'nalish bo'yicha tayyorligingizni hisoblaydi va sizga narxni ko'tarishga tayyormisiz yoki yo'qligini aytadi. <b>Aniq necha foizga ko'tarish</b> — bu sizning bozoringizga bog'liq va alohida tahlil talab qiladi.</div>
+
+  <form id="form"></form>
+
+  <div class="result" id="result">
+    <div class="top" id="rtop">
+      <div class="rbadge" id="rbadge"></div>
+      <div class="ring" id="ring"><b id="rpct">0%</b></div>
+      <h2 id="rtitle"></h2>
+      <p id="rsub"></p>
+    </div>
+    <div class="body">
+      <div class="break" id="break"></div>
+      <div class="advice" id="advice"></div>
+      <div id="ctaWrap"></div>
+      <button class="retry" onclick="resetTest()">Qaytadan boshlash</button>
+    </div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="inner">
+    <div class="prog"><i id="progi"></i></div>
+    <button class="btn" id="submit" disabled onclick="calc()">Natijani ko'rish</button>
+  </div>
+  <div class="cnt" id="cnt">0 / 22 savolga javob berildi</div>
+  <div class="err" id="err">Iltimos, barcha savollarga javob bering</div>
+</div>
+
+<script>
+const blocks=[
+ {t:"Talab va bandlik", q:[
+   "Jadvalim deyarli to'la — bo'sh oraliq kam.",
+   "Yangi mijozlarni navbatga / kutish ro'yxatiga qo'yishimga to'g'ri kelyapti.",
+   "So'nggi oylarda joy yo'qligidan mijozlarni rad etishimga to'g'ri keldi.",
+   "Mijozlar asosan tavsiya (og'izdan-og'izga) orqali keladi.",
+   "Mendan tez-tez \"qachon bo'sh joyingiz bor?\" deb so'rashadi.",
+   "Talab mavsumdan qat'i nazar barqaror."
+ ]},
+ {t:"Natija va tajriba", q:[
+   "Mijozlarimda aniq, ko'rsatib bo'ladigan natijalar bor.",
+   "Mening 3 yildan ortiq amaliy tajribam bor.",
+   "Qo'shimcha malaka / sertifikat yoki o'ziga xos metodikam bor.",
+   "Mijozlar natijadan mamnun bo'lib, otziv / rahmat bildiradi.",
+   "Boshqalar uddalay olmagan murakkab keyslar bilan ishlay olaman."
+ ]},
+ {t:"Brend va tanilish", q:[
+   "Ijtimoiy tarmoqda faol va taniladigan kontent yuritaman.",
+   "Sohada meni \"ekspert\" sifatida taniydilar, hamkasblar murojaat qiladi.",
+   "Aniq pozitsiyam bor (kim uchun, qanday mutaxassisman).",
+   "Mijozlar meni ism / brendim bo'yicha qidirib topadi.",
+   "Otziv va keyslarim ommaga ko'rinadigan joyda (profil, kanal)."
+ ]},
+ {t:"Narx va qiymat", q:[
+   "Hozirgi narxim bozordagi o'rtachadan past yoki teng.",
+   "Narxni oxirgi marta 12 oydan ko'proq vaqt oldin ko'targanman (yoki hech).",
+   "Mijozlar narxni eshitganda deyarli e'tiroz bildirmaydi.",
+   "Men natijani (qiymatni) sotaman, \"soatlab seans\"ni emas.",
+   "Narxni ko'tarsam, bir nechta mijoz ketsa ham daromadim tushmaydi.",
+   "O'z qadrimni his qilaman; arzonga ishlash meni charchatyapti."
+ ]}
+];
+const TOTAL=blocks.reduce((a,b)=>a+b.q.length,0);
+const form=document.getElementById("form");
+let idx=0; const blockRanges=[];
+blocks.forEach((b,bi)=>{
+  const start=idx;
+  const wrap=document.createElement("div"); wrap.className="block";
+  wrap.innerHTML=`<div class="block-h"><div class="dot">${bi+1}</div><h2>${b.t}</h2></div>`;
+  b.q.forEach(qt=>{
+    const qi=idx;
+    const div=document.createElement("div"); div.className="q"; div.id="q"+qi;
+    div.innerHTML=`<p><span class="num">${qi+1}.</span> ${qt}</p>
+    <div class="opts">
+      <label class="opt yes"><input type="radio" name="q${qi}" value="2" onchange="mark(${qi})"><span>Ha</span></label>
+      <label class="opt part"><input type="radio" name="q${qi}" value="1" onchange="mark(${qi})"><span>Qisman</span></label>
+      <label class="opt no"><input type="radio" name="q${qi}" value="0" onchange="mark(${qi})"><span>Yo'q</span></label>
+    </div>`;
+    wrap.appendChild(div); idx++;
+  });
+  blockRanges.push([start,idx]);
+  form.appendChild(wrap);
+});
+
+function answeredCount(){let c=0;for(let i=0;i<TOTAL;i++){if(document.querySelector(`input[name="q${i}"]:checked`))c++;}return c;}
+function mark(i){
+  document.getElementById("q"+i).classList.add("answered");
+  const c=answeredCount();
+  document.getElementById("cnt").textContent=`${c} / ${TOTAL} savolga javob berildi`;
+  document.getElementById("progi").style.width=(c/TOTAL*100)+"%";
+  document.getElementById("submit").disabled = c<TOTAL;
+  if(c===TOTAL) document.getElementById("err").style.display="none";
+}
+
+function calc(){
+  if(answeredCount()<TOTAL){document.getElementById("err").style.display="block";return;}
+  let total=0; const subs=[];
+  blockRanges.forEach(([s,e])=>{
+    let bsum=0,bmax=(e-s)*2;
+    for(let i=s;i<e;i++){bsum+=parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);}
+    subs.push(Math.round(bsum/bmax*100)); total+=bsum;
+  });
+  const pct=Math.round(total/(TOTAL*2)*100);
+  showResult(pct,subs);
+}
+
+function showResult(pct,subs){
+  const res=document.getElementById("result"), top=document.getElementById("rtop");
+  document.getElementById("rpct").textContent=pct+"%";
+  document.getElementById("ring").style.setProperty("--p",(pct*3.6)+"deg");
+
+  let title,sub,bg,advice,cta,badge,strong;
+  const weakIdx=subs.indexOf(Math.min(...subs)); const weakName=blocks[weakIdx].t;
+
+  if(pct>=75){
+    bg="linear-gradient(150deg,#1faa6e,#0f7a4e)";
+    badge="WOW! 🔥";
+    title="SUPER! Siz narxni ko'tarishga to'liq tayyorsiz!";
+    sub="Ko'rsatkichlaringiz juda kuchli — bu narxni oshirish uchun aniq signal.";
+    advice=`<h3>Eng kuchsiz yo'nalishingiz</h3><p style="margin:0"><b>${weakName}</b> — buni biroz mustahkamlasangiz, yanada balandroq narx qo'ya olasiz. Qolgan ko'rsatkichlaringiz a'lo darajada.</p>`;
+    strong=true;
+  } else if(pct>=50){
+    bg="linear-gradient(150deg,#1faa6e,#12915c)";
+    badge="TABRIKLAYMIZ! 🎉";
+    title="Zo'r natija! Siz narxni ko'tara olasiz!";
+    sub="Siz tayyorlik chizig'idan oshib o'tdingiz — narxni oshirish vaqti keldi.";
+    advice=`<h3>Eng kuchsiz yo'nalishingiz</h3><p style="margin:0"><b>${weakName}</b> — shuni biroz kuchaytirsangiz, natija yanada zo'r bo'ladi. Lekin asosiy ko'rsatkichlaringiz allaqachon yetarli!</p>`;
+    strong=true;
+  } else {
+    bg="linear-gradient(150deg,#7c3aed,#3a1d6e)";
+    badge="BOSHLANG'ICH BOSQICH 🌱";
+    title="Poydevorni mustahkamlaymiz";
+    sub="Hozircha narx ko'tarish erta — lekin to'g'ri yo'l bilan tez tayyor bo'lasiz.";
+    advice=`<h3>Birinchi qadamlar</h3><ul>
+      <li>Eng kuchsiz yo'nalishingiz: <b>${weakName}</b>.</li>
+      <li>Shaxsiy brend va ko'rinish ustida ishlang.</li>
+      <li>Natija va keyslarni to'plab, ommaga ko'rsating.</li>
+      <li>2-4 hafta ishlab, testni qayta o'ting.</li></ul>`;
+    strong=false;
+  }
+
+  if(strong){
+    cta=`<div class="cta"><div class="tag">Keyingi qadam</div>
+      <h3>Aniq raqamni birga belgilaymiz</h3>
+      <p>Men bilan Telegram orqali konsultatsiyaga yoziling — sizni to'liq tahlil qilamiz va aynan <b>necha pulga</b> hamda <b>necha foizga</b> narx ko'tarishingiz kerakligini aniqlaymiz.</p>
+      <div class="bonus">🎁 <b>Bonus:</b> faqat siz uchun maxsus tayyorlangan <b>1 oylik yo'l xaritasi</b> — keyingi oyda nima ish qilishingiz kerakligi qadam-baqadam.</div>
+      <a class="tg" href="https://t.me/Avazmarketer" target="_blank">Konsultatsiyaga yozilish — Telegram</a>
+      <a class="tel" href="tel:+998888709888">yoki qo'ng'iroq: +998 88 870 98 88</a>
+      <div class="who">Barakayev Avazbek · shaxsiy brend va marketing mutaxassisi</div></div>`;
+  } else {
+    cta=`<div class="cta"><div class="tag">Birinchi qadam</div>
+      <h3>Brendingizni quramiz</h3>
+      <p>Tayyor bo'lish uchun nimadan boshlashni bilmoqchimisiz? Telegram orqali yozing — yo'nalish beraman.</p>
+      <a class="tg" href="https://t.me/Avazmarketer" target="_blank">Yo'nalish olish — Telegram</a>
+      <div class="who">Barakayev Avazbek</div></div>`;
+  }
+  top.style.background=bg;
+  document.getElementById("rbadge").textContent=badge;
+  document.getElementById("rtitle").textContent=title;
+  document.getElementById("rsub").textContent=sub;
+  let bh="";
+  blocks.forEach((b,i)=>{bh+=`<div class="brow"><div class="lbl">${b.t}</div><div class="track"><i style="width:${subs[i]}%"></i></div><div class="pct">${subs[i]}%</div></div>`;});
+  document.getElementById("break").innerHTML=bh;
+  document.getElementById("advice").innerHTML=advice;
+  document.getElementById("ctaWrap").innerHTML=cta;
+  res.style.display="block";
+  res.scrollIntoView({behavior:"smooth"});
+}
+function resetTest(){
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.querySelectorAll('.q').forEach(q=>q.classList.remove('answered'));
+  document.getElementById("result").style.display="none";
+  document.getElementById("progi").style.width="0";
+  document.getElementById("cnt").textContent=`0 / ${TOTAL} savolga javob berildi`;
+  document.getElementById("submit").disabled=true;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
